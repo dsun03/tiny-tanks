@@ -25,6 +25,8 @@ const ITEM_COSTS = [
   ...Array<number>(25).fill(3000),
   // 64: Laser Cannon (barrel).
   1000,
+  // 65: Double Shot (powerup).
+  850,
 ];
 /** Items every account owns (the SWF also hardcodes these as unlocked). */
 const FREE_ITEMS = [0, 1, 2, 11, 12, 16];

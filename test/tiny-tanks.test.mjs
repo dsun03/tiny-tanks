@@ -148,10 +148,11 @@ assert.ok(!bob.vaults.at(-1)?.accounts.some((account) => account.name === 'Alice
 
 // Laser Cannon (item 64): priced in itemcosts.php, bought for 1000 coins, then equipped as the barrel.
 const costs = Object.fromEntries(new URLSearchParams(await alice.php('itemcosts.php', {})))
-assert.equal(costs.cant, '65')
+assert.equal(costs.cant, '66')
 assert.equal(costs.cost39, '3000')
 assert.equal(costs.cost63, '3000')
 assert.equal(costs.cost64, '1000')
+assert.equal(costs.cost65, '850')
 verified(await alice.php('account9.php', { task: '4', username: 'Alice', coins: '1000', updatecounter: '2' }))
 const laser = verified(await alice.php('account9.php', { task: '8', username: 'Alice', unlockitemcode: '64', coinsorpremium: 'coins', password: pwHash }))
 assert.equal(laser.code, '0')
