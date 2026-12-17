@@ -25,6 +25,13 @@ const params = new URLSearchParams(location.search);
 const roomCode = params.get("room") ?? "lobby";
 const relay = params.get("relay"); // the owner's server (relay/authority.mjs) - required
 const debug = params.has("debug");
+// Ruffle render quality (anti-aliasing): ?quality=low|medium|high. Unset keeps Ruffle's default.
+const quality = ["low", "medium", "high", "best"].find((value) => value === params.get("quality"));
+// Ruffle renderer: ?renderer=webgpu|wgpu-webgl|webgl|canvas. Unset keeps Ruffle's default order (WebGPU first).
+const renderer = ["webgpu", "wgpu-webgl", "webgl", "canvas"].find((value) => value === params.get("renderer"));
+// Opacity of the desk objects' shadow layers on custom maps (0 = hidden, 1 = solid): ?shadow=0.4.
+// Unset uses the SWF default. The SWF reads it as the flashvar mapShadowAlpha.
+const shadow = params.get("shadow");
 const VAULT_KEY = "tiny-tanks.vault.v1";
 const SWF_URL = "http://www.multiplayer.gg/tt/TinyTanksLive.swf";
 
@@ -433,6 +440,9 @@ document.getElementById("player-slot")!.appendChild(player);
   scale: "showAll",
   forceScale: true,
   logLevel: debug ? "info" : "error",
+  ...(quality ? { quality } : {}),
+  ...(renderer ? { preferredRenderer: renderer } : {}),
+  ...(shadow !== null && shadow !== "" && !Number.isNaN(Number(shadow)) ? { parameters: { mapShadowAlpha: shadow } } : {}),
   ...session.ruffleConfig(),
 });
 

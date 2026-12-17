@@ -18,6 +18,9 @@ package
       public function xpdisplaymc()
       {
          super();
+         // The original class ended the 21-frame animation with this frame script; without
+         // it the clip loops and the "+5xp" pops up again forever.
+         addFrameScript(20,this.frame21);
          this._xptext = new FallbackTextField(57.65,16.55,"Arial",9,true,0x333333,"center",false,false,"+5xp");
          if(this._xptextHost != null)
          {
@@ -72,6 +75,19 @@ package
          {
             this._cointext.adopt(value);
          }
+      }
+
+      /** Last frame: remove the clip and stop, like the game's other effect clips. */
+      internal function frame21() : *
+      {
+         try
+         {
+            parent.removeChild(this);
+         }
+         catch(e:Error)
+         {
+         }
+         stop();
       }
    }
 }

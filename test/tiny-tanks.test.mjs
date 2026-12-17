@@ -163,6 +163,7 @@ assert.equal(await alice.php('maps2.php', { task: '1', mapname: 'Maze', username
 assert.equal(await alice.php('maps2.php', { task: '1', mapname: 'Maze', username: 'Alice', mapdata: 'x', forceoverwrite: 'false' }), 'result=2', 'overwrite needs confirmation')
 const list = Object.fromEntries(new URLSearchParams(await bob.php('maps2.php', { task: '2', gametype: '0', sorton: '0', startingfrom: '0', noresults: '10' })))
 assert.equal(list.cant, '1')
+assert.equal(list.mapdata0, '1,2@3#4@5#6@7@8@9', 'the vault list carries the map data for the preview')
 const map = Object.fromEntries(new URLSearchParams(await bob.php('maps2.php', { task: '3', specificmap: list.id0 })))
 assert.equal(map.aidata, '(x=1, y=2),1')
 assert.equal(map.mapdata, '1,2@3#4@5#6@7@8@9')

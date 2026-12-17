@@ -614,7 +614,9 @@ export class TinyTanksBackend {
         [`author${i}`, map.author],
         [`size${i}`, map.size],
         [`players${i}`, map.players],
-        [`mapdata${i}`, ""],
+        // The vault list draws a preview of the selected map from this field (vaultDrawMapPreview);
+        // an empty value makes the SWF throw Error #1010 on every click.
+        [`mapdata${i}`, map.mapdata],
         [`thumbsup${i}`, map.thumbsup],
         [`thumbsdown${i}`, map.thumbsdown],
         [`date${i}`, new Date(map.date).toISOString().slice(0, 10)],
