@@ -146,6 +146,21 @@ await sleep(300)
 assert.ok(alice.vaults.at(-1)?.accounts.some((account) => account.name === 'Alice' && account.coins === 100), 'owner gets its vault exported')
 assert.ok(!bob.vaults.at(-1)?.accounts.some((account) => account.name === 'Alice'), 'others do not')
 
+// Laser Cannon (item 64): priced in itemcosts.php, bought for 1000 coins, then equipped as the barrel.
+const costs = Object.fromEntries(new URLSearchParams(await alice.php('itemcosts.php', {})))
+assert.equal(costs.cant, '65')
+assert.equal(costs.cost39, '3000')
+assert.equal(costs.cost63, '3000')
+assert.equal(costs.cost64, '1000')
+verified(await alice.php('account9.php', { task: '4', username: 'Alice', coins: '1000', updatecounter: '2' }))
+const laser = verified(await alice.php('account9.php', { task: '8', username: 'Alice', unlockitemcode: '64', coinsorpremium: 'coins', password: pwHash }))
+assert.equal(laser.code, '0')
+assert.equal(laser.remainingcoins, '100')
+verified(await alice.php('account9.php', { task: '7', username: 'Alice', setupstring: '3x1x64x12x16' }))
+data = verified(await alice.php('account9.php', { task: '3', username: 'Alice' }))
+assert.equal(data.itemsinuse, '3x1x64x12x16')
+assert.ok(Object.entries(data).some(([key, value]) => key.startsWith('unlock') && value === '64'))
+
 // Room directory: each room is signed with md5(address + password + secret).
 await alice.php('addnewroom.php', { addressstring: 'roomA', roomnamestring: "Alice's game", maxplayersstring: '4', gamemodestring: '0', usernameliststring: 'Alice', versionstring: '187' })
 await bob.php('addnewroom.php', { addressstring: 'roomB', roomnamestring: "Bob's game", passwordstring: 'hashed', maxplayersstring: '8', gamemodestring: '2', usernameliststring: 'Bob', versionstring: '187' })

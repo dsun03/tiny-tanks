@@ -21,6 +21,10 @@ const ITEM_COSTS = [
   0, 0, 200, 300, 500, 500, 600, 750, 750, 750, 750, 0, 0, 850, 850, 850, 0,
   2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000,
   2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 850,
+  // 39-63: the second set of skins.
+  ...Array<number>(25).fill(3000),
+  // 64: Laser Cannon (barrel).
+  1000,
 ];
 /** Items every account owns (the SWF also hardcodes these as unlocked). */
 const FREE_ITEMS = [0, 1, 2, 11, 12, 16];
