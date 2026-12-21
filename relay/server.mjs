@@ -67,9 +67,21 @@ export function startRelay({ port = Number(process.env.PORT) || 8787, log = defa
       res.end('not found')
       return
     }
-    // GET / is the page's first contact: it learns the game mode here before connecting.
+     // GET / is the page's first contact: it learns the game mode here before connecting.
+    const cors = {
+      'access-control-allow-origin': '*',
+      'access-control-allow-methods': 'GET, OPTIONS',
+      // Echo back whatever custom headers the page asks for (e.g. ngrok-skip-browser-warning).
+      'access-control-allow-headers': req.headers['access-control-request-headers'] || 'content-type, ngrok-skip-browser-warning',
+      'access-control-max-age': '86400',
+    }
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, cors)
+      res.end()
+      return
+    }
     const stats = [...rooms].map(([room, peers]) => ({ room, players: peers.size }))
-    res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' })
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store', ...cors })
     res.end(JSON.stringify({ ok: true, service: 'flashback-relay', ...info(), rooms: stats }))
   })
 

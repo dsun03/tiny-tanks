@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "22": "^0.0.0",
-    "@ruffle-rs/ruffle": "0.7.0-nightly.2026.10.7",
+    "@ruffle-rs/ruffle": "0.8.0",
     "@trystero-p2p/mqtt": "^0.26.0"
   },
   "devDependencies": {

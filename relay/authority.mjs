@@ -51,7 +51,7 @@ const DATA = resolve(process.env.DATA || 'relay/data/tiny-tanks.json')
 const KEY_FILE = resolve(dirname(DATA), 'admin.key')
 const SETTINGS_FILE = resolve(dirname(DATA), 'settings.json')
 const TUNNEL = process.env.PUBLIC_HOST || process.env.TUNNEL === 'off' ? 'off' : process.env.TUNNEL === 'ngrok' ? 'ngrok' : 'cloudflare'
-const NGROK_REGION = process.env.NGROK_REGION || 'in' // Mumbai; ap = Singapore, eu, us, jp, au, sa
+const NGROK_REGION = process.env.NGROK_REGION || 'us' // Mumbai; ap = Singapore, eu, us, jp, au, sa
 let MODE = process.env.MODE === 'p2p' ? 'p2p' : 'relay'
 const VAULT_POLICY = ['trust', 'new-only', 'ignore'].includes(process.env.VAULT_POLICY) ? process.env.VAULT_POLICY : 'new-only'
 /** Lowest id the relay accepts - host election picks the lowest id, so this peer always hosts. */
