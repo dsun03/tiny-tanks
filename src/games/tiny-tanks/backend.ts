@@ -27,6 +27,8 @@ const ITEM_COSTS = [
   1000,
   // 65: Double Shot (powerup).
   850,
+  // 66: Sombrero Guy (skin).
+  3000,
 ];
 /** Items every account owns (the SWF also hardcodes these as unlocked). */
 const FREE_ITEMS = [0, 1, 2, 11, 12, 16];
