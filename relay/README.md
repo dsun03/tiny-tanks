@@ -59,6 +59,32 @@ So accounts persist as long as that file exists. **Back it up** (copy it
 somewhere) now and then - that's the whole server state. To move the server to
 another PC, copy `relay/data/` along with the project.
 
+### Importing maps from another site
+
+The map editor saves maps in the browser, with their AI waypoints. To bring a
+friend's maps from another Tiny Tanks site into your vault:
+
+1. Your friend opens the game on that site, presses F12, opens **Console** and
+   runs (with that site's address):
+
+       copy(localStorage.getItem("www.multiplayer.gg//#tinytanks/maps"))
+
+   and sends you the copied text. Save it in a file, for example `maps.txt`.
+2. List the maps in it (this changes nothing):
+
+       node relay/import-maps.mjs maps.txt
+
+3. Stop the server (Ctrl+C), then import. Name the Capture the Flag maps with
+   `--ctf`, and pick maps with `--only` if you don't want all of them:
+
+       node relay/import-maps.mjs maps.txt --write --ctf="Hockey,Heist" --only="Heist,Hockey"
+
+   A map that is already in the vault (same name and author) is skipped;
+   add `--update` to replace it, for example to fix its game type. The tool
+   backs up the vault file first.
+4. Start the server again. The maps are in the vault: nobody needs to load or
+   publish them in the editor.
+
 ## Two gameplay modes - your choice each night
 
 Accounts, stats and the shop always go through your server. Where the match
